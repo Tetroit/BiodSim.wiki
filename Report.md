@@ -1,5 +1,5 @@
 # Flocking simulation 
-$\mathbb{N} = \{{ a \in \mathbb{Z} : a > 0 \}}$
+
 This project compares CPU and GPU performances on the example of flocking simulation.\
 Project is made in Unity 2022.3.30f URP.
 
@@ -53,9 +53,13 @@ An enumerator in the script switches between the 2 implementations.
 
 ## Evaluation
 
-For the first evaluation I am comparing CPU vs GPU computation time. 
+### First evaluation proposal
 
-### GPU:
+Computation time dependency from workload for the CPU vs GPU implementations. Data was preprocessed by taking the average of 10 samples for each implementation-workload pair.
+
+**GPU:**
+
+A 10-thread linear layout was used.
 
 | N boids | Frame (rendering excluded), ms | CPU Update(), ms | GPU compute, ms |
 | --- | --- | --- | --- |
@@ -68,26 +72,12 @@ For the first evaluation I am comparing CPU vs GPU computation time.
 | 1792 | 48.496 | 46.816 | 43.9719 |
 | 2048 | 62.047 | 60.001 | 56.906 |
 
-### CPU:
+### **CPU:**
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:x="urn:schemas-microsoft-com:office:excel"
 xmlns="http://www.w3.org/TR/REC-html40">
-
-<head>
-
-<meta name=ProgId content=Excel.Sheet>
-<meta name=Generator content="Microsoft Excel 15">
-<link id=Main-File rel=Main-File
-href="file:///C:/Users/pchyo/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
-<link rel=File-List
-href="file:///C:/Users/pchyo/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
-
-</head>
-
-<body link="#0563C1" vlink="#954F72">
-
 
 N boids | Frame, ms | CPU Update(), ms
 -- | -- | --
@@ -98,14 +88,36 @@ N boids | Frame, ms | CPU Update(), ms
 640 | 155.197 | 152.87
 768 | 216.759 | 214.167
 
+</html>
 
+Graph representation of GPU vs CPU performance:
 
-</body>
+![image](https://github.com/user-attachments/assets/0ac93396-8940-4dc3-8989-9f1110efd75c)
+
+### Second evaluation proposal
+
+Computation time dependency from workload for 16, 64, 256, 1024 threads with GPU implementation.
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+N | 16 threads | 64 threads | 256 threads | 1024 threads
+-- | -- | -- | -- | --
+1024 | 14.13 | 8.01 | 7.14 | 6.58
+2048 | 43.83 | 17.43 | 10.67 | 11.27
+3072 | 90.98 | 31.85 | 15.63 | 15.52
+4096 | 157.43 | 50.83 | 22.91 | 22.12
+5120 | - | 74.3 | 31.97 | 30.21
+6144 | - | 131.16 | 47.42 | 39.18
+7168 | - | 186.46 | 63.85 | 49.07
+8192 | - | - | 79.52 | 60.08
 
 </html>
 
+Graph representation of performance for GPU implementation with different amounts of threads:
 
-
-![image](https://github.com/user-attachments/assets/c6e4ef35-e318-4cbf-8e06-73738483cb70)
+![image](https://github.com/user-attachments/assets/95db93e4-ff34-48a4-ae95-2ce0f9ccb064)
 
 ## Analysis
