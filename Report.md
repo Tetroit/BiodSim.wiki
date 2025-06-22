@@ -1,7 +1,7 @@
 # Flocking simulation 
 
-This project compares CPU and GPU performances on the example of flocking simulation.\
-Project is made in Unity 2022.3.30f URP.
+This project compares CPU and GPU performances on the example of a flocking simulation.\
+The project is made in Unity 2022.3.30f URP.
 
 ### Controls:
 
@@ -72,7 +72,7 @@ A 10-thread linear layout was used.
 | 1792 | 48.496 | 46.816 | 43.9719 |
 | 2048 | 62.047 | 60.001 | 56.906 |
 
-### **CPU:**
+**CPU:**
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -121,3 +121,34 @@ Graph representation of performance for GPU implementation with different amount
 ![image](https://github.com/user-attachments/assets/95db93e4-ff34-48a4-ae95-2ce0f9ccb064)
 
 ## Analysis
+
+The algorithm used has $`O(N^2)`$ efficiency as the algorithm checks each boid vs each boid. This is clearly shown on all graphs.
+
+### Evaluation 1
+
+The CPU side is approximately 20 times slower than the GPU side.
+
+### Evaluation 2
+
+The program becomes faster as you use more threads; however, it is important to keep the number of threads relevant to the current workload. This is visible by comparing 256 and 1024 threads. For low workload, 256 works faster, because it saves time allocating and collecting data from the threads, while for high workload, 1024 takes its technical advantage.
+
+This can be confirmed by further analysing the data. The table below shows how much faster each thread amount works than its predecessor.
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+N | 64t/16t | 256t/64t | 1024t/256t
+-- | -- | -- | --
+1024 | 1.764045 | 1.121849 | 1.085106
+2048 | 2.51463 | 1.633552 | 0.946761
+3072 | 2.856515 | 2.037748 | 1.007088
+4096 | 3.097187 | 2.218682 | 1.035714
+5120 | - | 2.324054 | 1.058259
+6144 | - | 2.765922 | 1.210311
+7168 | - | 2.920282 | 1.301202
+8192 | - | - | 1.323569
+
+</html>
+
+It can be clearly seen that the difference increases with the increasing workload, which suggests that multithreading indeed speeds up the execution. However, it never reaches a 4x efficiency. This might be due to a certain set of GPU architecture constraints, such as input-output delay, memory layout, GPU wavefront, bandwidths, etc.
