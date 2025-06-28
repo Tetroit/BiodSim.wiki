@@ -28,6 +28,7 @@ The algorithm runs 3 stages for each boid (simulated object):
 2. Cohesion - changes the subject's speed towards the average speed of the nearby boids
 3. Alignment - directs the subject to the average position of the nearby boids.
 
+
 ## Creation process
 
 Goal: 
