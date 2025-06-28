@@ -65,6 +65,9 @@ I have optimised and generalized it so the code runs as efficiently as possible.
 
 An enumerator in the script switches between the 2 implementations.
 
+For the further development **space partitioning** can be implemented:
+It would store boids in a `Dictionary<int3, List<Boid>>` type of structure (int3 refers to the 3D grid cell coordinate), so the algorithm can only check neighbouring cells (those within certain radius from the current boid's cell) and completely ignore others, reducing $`O(N^2)`$ complexity down to $`O(N*M)`$ where M is the number of boids in the neighbouring cells.
+
 ## Evaluation
 
 As the algorithm has $`O(N^2)`$ complexity, the deviation was calculated as residual with quadratic polynomial estimation ($`p(N)`$).
