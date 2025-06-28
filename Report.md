@@ -67,6 +67,13 @@ An enumerator in the script switches between the 2 implementations.
 
 ## Evaluation
 
+As the algorithm has $`O(N^2)`$ complexity, the deviation was calculated as residual with quadratic polynomial estimation ($`p(N)`$).
+
+$$d = \sqrt{\frac{\sum_{m=0}^{M} (p(S_m) - S_m)^2}{M - 2}}$$
+
+$`M`$ - total amount of samples
+$`S_m`$ - m-th sample argument
+
 ### First evaluation proposal
 
 Computation time dependency from workload for the CPU vs GPU implementations. Data was preprocessed by taking the average of 10 samples for each implementation-workload pair.
@@ -107,7 +114,7 @@ Quadratic deviation | 2.505 | 0.195
 
 Graph representation of GPU vs CPU performance:
 
-![image](https://github.com/user-attachments/assets/0ac93396-8940-4dc3-8989-9f1110efd75c)
+![image](https://github.com/user-attachments/assets/8b3194be-7cd6-4219-82da-3167702ab642)
 
 ### Second evaluation proposal
 
@@ -134,7 +141,7 @@ Quadratic deviation | 0.29 | 5.67 | 1.10 | 0.34
 
 Graph representation of performance for GPU implementation with different amounts of threads:
 
-![image](https://github.com/user-attachments/assets/95db93e4-ff34-48a4-ae95-2ce0f9ccb064)
+![image](https://github.com/user-attachments/assets/c5780f8d-0825-4d0b-a84b-ce7a8bbd065a)
 
 ## Analysis
 
