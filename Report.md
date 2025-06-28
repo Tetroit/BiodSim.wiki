@@ -1,6 +1,6 @@
 # Flocking simulation 
 
-This project compares CPU and GPU performances on the example of a flocking simulation.\
+This project compares CPU and GPU performances and explores Compute Shaders on the example of a flocking simulation in 3D.\
 The project is made in Unity 2022.3.30f URP.
 
 ### Controls
@@ -27,7 +27,6 @@ The algorithm runs 3 stages for each boid (simulated object):
 1. Separation - changes the subject's speed to repel from each nearby boid (in a relatively small radius)
 2. Cohesion - changes the subject's speed towards the average speed of the nearby boids
 3. Alignment - directs the subject to the average position of the nearby boids.
-
 
 ## Creation process
 
