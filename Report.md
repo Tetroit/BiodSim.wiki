@@ -3,20 +3,32 @@
 This project compares CPU and GPU performances on the example of a flocking simulation.\
 The project is made in Unity 2022.3.30f URP.
 
-### Controls:
+### Controls
 
 W - Add multiple boids\
 S - Delete multiple boids\
 D - Add 1 boid\
 A - Remove 1 boid
 
-## Creation process
+## Justification
+
 Initially, I researched multiple sources of already existing simulations, including tutorials:
 
 - [Sebastian Lague](https://www.youtube.com/watch?v=bqtqltqcQhw&ab_channel=SebastianLague)
 - [Wikipedia](https://en.wikipedia.org/wiki/Boids)
 - [Ben Eater](https://eater.net/boids) ([code](https://github.com/beneater/boids/blob/master/boids.js))
 - [V. Hunter Adams](https://vanhunteradams.com/Pico/Animal_Movement/Boids-algorithm.html)
+
+I also found this scientific paper describing the algorithm:\
+[Simulation of the Flocking Behavior of Birds with the Boids Algorithm](https://daughterhusband.com/wp-content/uploads/2015/02/erneholm_carl-oscar_k11044.pdf) by Carl-Oscar Erneholm
+
+The algorithm runs 3 stages for each boid (simulated object):
+
+1. Separation - changes the subject's speed to repel from each nearby boid (in a relatively small radius)
+2. Cohesion - changes the subject's speed towards the average speed of the nearby boids
+3. Alignment - directs the subject to the average position of the nearby boids.
+
+## Creation process
 
 Goal: 
 1. Create a C# and an HLSL implementation for the same algorithm in Unity in 3 dimensions with an AABB bounding box constraint. 
@@ -33,6 +45,8 @@ First, I implemented the C# algorithm with 6 properties:
 - cohesion/alignment radius
 
 and [4 key binds](#Controls)
+
+For simplicity, I keep cohesion and alignment radius equal, since these steps are related in a way.
 
 The algorithm has a centralized BoidManager, which contains data methods and Boids, which have behaviour methods.
 
@@ -87,6 +101,7 @@ N boids | Frame, ms | CPU Update(), ms
 512 | 93.963 | 92.631
 640 | 155.197 | 152.87
 768 | 216.759 | 214.167
+Quadratic deviation | 2.505 | 0.195
 
 </html>
 
@@ -113,6 +128,7 @@ N | 16 threads | 64 threads | 256 threads | 1024 threads
 6144 | - | 131.16 | 47.42 | 39.18
 7168 | - | 186.46 | 63.85 | 49.07
 8192 | - | - | 79.52 | 60.08
+Quadratic deviation | 0.29 | 5.67 | 1.10 | 0.34
 
 </html>
 
@@ -140,14 +156,14 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 N | 64t/16t | 256t/64t | 1024t/256t
 -- | -- | -- | --
-1024 | 1.764045 | 1.121849 | 1.085106
-2048 | 2.51463 | 1.633552 | 0.946761
-3072 | 2.856515 | 2.037748 | 1.007088
-4096 | 3.097187 | 2.218682 | 1.035714
-5120 | - | 2.324054 | 1.058259
-6144 | - | 2.765922 | 1.210311
-7168 | - | 2.920282 | 1.301202
-8192 | - | - | 1.323569
+1024 | 1.76 | 1.12 | 1.08
+2048 | 2.51 | 1.63 | 0.94
+3072 | 2.85 | 2.03 | 1.00
+4096 | 3.09 | 2.21 | 1.03
+5120 | - | 2.32 | 1.05
+6144 | - | 2.76 | 1.21
+7168 | - | 2.92 | 1.30
+8192 | - | - | 1.32
 
 </html>
 
